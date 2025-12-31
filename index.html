@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 50%, #8B0000 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .page-1 {
+            text-align: center;
+            z-index: 2;
+            padding: 20px;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .page-1 h1 {
+            color: #fff;
+            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+            letter-spacing: 1px;
+        }
+
+        .image-holder {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 4px solid #fff;
+            border-radius: 15px;
+            margin: 0 auto 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-holder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-placeholder {
+            color: #999;
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, #C41E3A 0%, #FF1744 100%);
+            color: white;
+            border: none;
+            padding: 18px 60px;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .open-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(255, 23, 68, 0.5);
+            background: linear-gradient(135deg, #FF1744 0%, #C41E3A 100%);
+        }
+
+        .open-btn:active {
+            transform: translateY(-2px);
+        }
+        .page-2 {
+            display: none;
+            max-width: 900px;
+            width: 90%;
+            z-index: 2;
+            margin: 20px;
+        }
+
+        .page-2.active {
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .page-2-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-2 h2 {
+            color: #fff;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+            margin-bottom: 20px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .image-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .image-box {
+            width: 100%;
+            height: 250px;
+            background: #f5f5f5;
+            border: 3px solid #C41E3A;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-right: 50%;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .message-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: clamp(20px, 4vw, 30px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            flex-grow: 1;
+        }
+
+        .message-box {
+            background: #fff;
+            border: 2px solid #C41E3A;
+            border-radius: 10px;
+            padding: clamp(15px, 3vw, 25px);
+            min-height: 200px;
+            max-height: 50vh;
+            overflow-y: auto;
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            line-height: 1.8;
+            color: #333;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);
+            text-align: justify;
+            width: 1000px;
+        }
+
+        .message-box::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .message-box::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .message-box::-webkit-scrollbar-thumb {
+            background: #C41E3A;
+            border-radius: 10px;
+        }
+
+        .message-box::-webkit-scrollbar-thumb:hover {
+            background: #a01828;
+        }
+
+        .back-btn {
+            display: block;
+            margin: 30px auto 0;
+            background: linear-gradient(135deg, #8B0000 0%, #C41E3A 100%);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139, 0, 0, 0.5);
+        }
+
+        @media (min-width: 768px) {
+            .content-wrapper {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .image-section {
+                flex: 0 0 45%;
+            }
+
+            .image-box {
+                height: 100%;
+                min-height: 300px;
+            }
+
+            .message-section {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .page-1 h1 {
+                margin-bottom: 20px;
+            }
+
+            .image-holder {
+                height: 250px;
+                margin-bottom: 30px;
+            }
+
+            .open-btn {
+                padding: 15px 40px;
+            }
+
+            .image-box {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-1" id="page1">
+        <h1>Happy New Year!</h1>
+        <div> 
+            <button class="open-btn" onclick="openMessage()">OPEN</button>
+        </div>   
+    </div>
+
+    <div class="page-2" id="page2">
+        <div class="page-2-header">
+            <h2>Our Love Story, Now and Forever</h2>
+        </div>
+        <div class="content-wrapper">
+            <div class="image-section">
+                <div class="image-box" id="imageHolder2">
+                    <div class="image-placeholder">
+                        <img src="tqrq.jpg" alt="My Photo" class="profile">
+                    </div>
+                </div>
+            </div>
+
+            <div class="message-section">
+                <div class="message-box" id="messageBox">
+Dear Mica,
+
+Happy New Year! I am so happy to celebrate this with you. I’ve always pictured us being together till we grow old, and now that we are celebrating milestone after milestone, it feels surreal to be here with you. I want you to know that my love for you will never burn out, It will forever be burning for you. 
+You have changed me for the better, I appreciate your efforts to correct my mistakes not just as a partner to you but as a person, you’ve always taken the challenge to make me a better individual. I thank you for that, and I hope I do the same thing for you. 
+I’m thankful for all your support and you can bet on me to always push and support you to reach your goals and dreams. 
+I will do everything in my ability to provide you with acts of love such as service and support. That will never change, I will always push you to reach new heights. 
+I know that things have not been easy as it was before back in our shs days, but I want you to realize that you have done so much things that you can be proud of, you might doubt yourself but always remember how far we have come, the struggles we thrived together. 
+All the challenges we faced together. You also overcame so many fears, and for that I can say that I am proud of the woman you are becoming, the power and might that you hold. 
+All the positivity you do, brings so much inspiration for me to also fight for my own principles. Just always remember to pat yourself on the back, through all the break downs, silent cries, and self doubt. Always remember that I am proud of you. 
+I love you with all of my heart, Happy New Year my lovely Mica!
+                </div>
+            </div>
+        </div>
+
+        <button class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+
+    <script>
+        function openMessage() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').classList.add('active');
+        }
+
+        function goBack() {
+            document.getElementById('page2').classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('page1').style.display = 'block';
+            }, 300);
+        }
+
+    </script>
+</body>
+</html>
